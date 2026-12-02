@@ -1,95 +1,246 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090c0b">
-  <meta name="description" content="Albi’s programmer portfolio: interactive frontend demos, a local debt register, and a map-based route planner.">
-  <title>Albi — Programmer & Builder</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2">
-  <script src="script.js?v=2" defer></script>
-</head>
-<body>
-  <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol><symbol id="code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/></symbol><symbol id="terminal-icon" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7"/></symbol><symbol id="play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z"/></symbol></svg>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="header">
-    <a class="brand" href="#home" aria-label="Albi home"><span class="brand-symbol">a<span>_</span></span><span class="brand-text">albi<span>.portfolio</span></span></a>
-    <nav class="desktop-nav" aria-label="Main navigation"><a href="#projects"><span>01</span> Projects</a><a href="#about"><span>02</span> About</a><a href="#stack"><span>03</span> The code</a></nav>
-    <a class="header-contact" href="#contact">Let’s talk <svg class="icon"><use href="#arrow"/></svg></a>
-    <button class="menu-button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
-  </header>
-  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden><a href="#projects">01 / Projects</a><a href="#about">02 / About</a><a href="#stack">03 / The code</a><a href="#contact">04 / Contact</a></nav>
-  <main id="main">
-    <section class="hero section-pad" id="home" aria-labelledby="hero-title">
-      <div class="hero-grid" aria-hidden="true"></div><div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-layout">
-        <div class="hero-copy">
-          <div class="eyebrow"><span class="status-dot"></span> ALBI / PROGRAMMER</div>
-          <h1 id="hero-title">Ideas in.<br><span>Code out.</span><span class="cursor" aria-hidden="true">_</span></h1>
-          <p class="hero-description">I’m Albi, a programmer.<br>This is my space for the things I build.</p>
-          <div class="hero-actions"><a class="button button-primary" href="#projects">Explore projects <svg class="icon"><use href="#arrow"/></svg></a><a class="terminal-link" href="#terminal"><svg class="icon"><use href="#terminal-icon"/></svg> Open terminal</a></div>
-          <div class="hero-comment"><span>//</span> Less decoration. More execution.</div>
-        </div>
-        <div class="hero-editor-wrap">
-          <div class="editor-annotation"><span class="annotation-line"></span> A LITTLE LOOK UNDER THE HOOD</div>
-          <div class="editor">
-            <div class="editor-bar"><div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div><span>~/albi/portfolio</span><svg class="icon"><use href="#code"/></svg></div>
-            <div class="editor-tabs" role="tablist" aria-label="Code preview files"><button class="editor-tab active" id="profile-tab" role="tab" aria-selected="true" aria-controls="profile-panel" data-tab="profile"><span class="file-icon">JS</span> profile.js <span class="file-dot"></span></button><button class="editor-tab" id="readme-tab" role="tab" aria-selected="false" aria-controls="readme-panel" data-tab="readme" tabindex="-1"><span class="readme-icon">#</span> README.md</button></div>
-            <div class="code-panel" id="profile-panel" role="tabpanel" aria-labelledby="profile-tab" tabindex="0"><ol class="code-lines"><li><span class="comment">// A person behind the syntax.</span></li><li><span class="purple">const</span> <span class="blue">developer</span> <span class="muted">=</span> {</li><li>  name: <span class="green">'Albi'</span>,</li><li>  role: <span class="green">'Programmer'</span>,</li><li> </li><li>  <span class="comment">// The next lines are yours.</span></li><li>  stack: [],</li><li>  projects: [],</li><li> </li><li>  portfolio: {</li><li>    mode: <span class="green">'frontend-only'</span>,</li><li>    status: <span class="green">'in progress'</span></li><li>  }</li><li>};</li><li> </li><li><span class="purple">export default</span> <span class="blue">developer</span>;</li></ol></div>
-            <div class="code-panel readme-panel" id="readme-panel" role="tabpanel" aria-labelledby="readme-tab" tabindex="0" hidden><span class="comment"># ALBI / PROGRAMMER</span><h3>Hello, world.</h3><p>A personal portfolio, built with<br>HTML, CSS, and vanilla JavaScript.</p><p class="comment">## Explore</p><p>→ A workspace interface<br>→ A sorting visualizer<br>→ A local debt register<br>→ A map-based route planner</p><span class="readme-note">Small demos, linked honestly.</span></div>
-            <div class="editor-status"><span><span class="branch-icon">⑂</span> main <span class="status-diamond">◇</span></span><span>UTF-8 <span>JavaScript</span><span class="status-check">✓</span></span></div>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111710">
+    <meta name="description" content="Albi is a programmer. Explore interactive web experiments, a local debt register, and a map-based route planner.">
+    <title>Albi — Programmer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=3">
+    <script src="script.js?v=3" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="Albi — home">
+        <span class="brand-mark" aria-hidden="true">a<span>.</span></span>
+        <span class="brand-name">albi<span>/portfolio</span></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#playground">Playground</a>
+      </nav>
+      <a class="header-link" href="https://github.com/albikutleshi" target="_blank" rel="noopener noreferrer">
+        Find me on GitHub <span aria-hidden="true">↗</span>
+      </a>
+      <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span>
+      </button>
+    </header>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+      <a href="#work">01 / Work</a>
+      <a href="#about">02 / About</a>
+      <a href="#playground">03 / Playground</a>
+      <a href="https://github.com/albikutleshi" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a>
+    </nav>
+
+    <main id="main">
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <div class="hero-inner page-width">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="status-mark" aria-hidden="true"></span> ALBI KUTLESHI <span class="eyebrow-divider">/</span> PROGRAMMER</p>
+            <h1 id="hero-title">I build things<br>you can <span>use.</span></h1>
+            <p class="hero-description">A small collection of interfaces, experiments, and practical demos. Made to be explored, not just looked at.</p>
+            <div class="hero-actions">
+              <a class="button button-bright" href="#work">Explore the work <span aria-hidden="true">↓</span></a>
+              <a class="text-link" href="https://github.com/albikutleshi" target="_blank" rel="noopener noreferrer">GitHub profile <span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="hero-note"><span aria-hidden="true">//</span> Personal work, presented honestly.</p>
           </div>
-          <div class="editor-floating"><span class="floating-icon"><svg class="icon"><use href="#code"/></svg></span><span>Built from the ground up.<small>No templates. No backend.</small></span><span class="floating-pulse"></span></div>
+          <div class="hero-art" aria-label="A snapshot of the portfolio projects">
+            <div class="art-topline"><span>WORK / INDEX</span><span>NO. 001—004</span></div>
+            <div class="art-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="art-card art-card-main">
+              <div class="art-card-head"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>~/albi/work</span><span>↗</span></div>
+              <div class="art-code" aria-hidden="true">
+                <p><span>const</span> work <b>=</b> [</p>
+                <p class="indent"><span class="code-number">01</span> interactive demos,</p>
+                <p class="indent"><span class="code-number">02</span> useful tools,</p>
+                <p class="indent"><span class="code-number">03</span> things to explore</p>
+                <p>];</p>
+              </div>
+              <div class="art-card-foot"><span>HTML / CSS / JAVASCRIPT</span><span class="art-live"><i></i> OPEN IN BROWSER</span></div>
+            </div>
+            <div class="art-stamp"><span>BUILT<br>TO BE<br>USED</span><span aria-hidden="true">✳</span></div>
+            <p class="art-caption">A portfolio in progress. <span>Scroll to explore ↓</span></p>
+          </div>
         </div>
-      </div>
-      <div class="hero-footer"><span>PERSONAL PORTFOLIO <span class="dim">/ V.02</span></span><span class="hero-footer-middle"><span class="plus">+</span> LOGIC MEETS CRAFT</span><a href="#projects">SCROLL TO EXPLORE <span>↓</span></a></div>
-    </section>
+        <div class="hero-bottom page-width"><span>PERSONAL PORTFOLIO</span><span>FOUR PROJECTS / ONE PLACE</span><a href="#work">START HERE <span aria-hidden="true">↓</span></a></div>
+      </section>
 
-    <section class="projects section-pad" id="projects" aria-labelledby="projects-title">
-      <div class="section-heading reveal"><div><div class="eyebrow section-kicker"><span>01</span> / SELECTED BUILDS</div><h2 id="projects-title">Show, don’t <span>just tell.</span></h2></div><p>Interactive experiments here, plus two<br>standalone demos to explore.</p></div>
-      <div class="project-grid">
-        <article class="project-card reveal">
-          <div class="project-visual workspace-visual"><div class="project-number">01 / INTERFACE</div><div class="mini-app" id="workspace-demo"><div class="mini-app-bar"><span class="mini-logo">a_</span><span>workspace</span><button id="theme-toggle" class="theme-toggle" aria-label="Switch workspace demo to light theme" aria-pressed="false">◐</button></div><div class="mini-app-content"><aside><span class="mini-nav active">▦ <span>Overview</span></span><span class="mini-nav">⌘ <span>Projects</span></span><span class="mini-nav">◷ <span>Activity</span></span><span class="mini-nav">⚙ <span>Settings</span></span><div class="mini-avatar">A</div></aside><div class="mini-workspace"><span class="mini-breadcrumb">Workspace / Overview</span><div class="mini-title">Make room for focus.<span>＋</span></div><div class="mini-stats"><div><span>01</span><small>PLAN</small></div><div><span>02</span><small>BUILD</small></div><div><span>03</span><small>REFINE</small></div></div><div class="mini-task"><span class="task-check checked">✓</span><span>Set the foundation<small>Structure & layout</small></span><span class="task-tag">Done</span></div><div class="mini-task"><span class="task-check"></span><span>Bring it to life<small>Interaction & detail</small></span><span class="task-tag building">Building</span></div><div class="mini-chart" aria-hidden="true"><svg viewBox="0 0 300 55" preserveAspectRatio="none"><defs><linearGradient id="chart-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a7e8a0" stop-opacity=".22"/><stop offset="100%" stop-color="#a7e8a0" stop-opacity="0"/></linearGradient></defs><path d="M0 48 20 45 40 48 65 30 85 37 110 24 135 27 155 14 180 23 210 12 240 16 265 6 300 1V55H0Z" fill="url(#chart-fill)"/><path d="M0 48 20 45 40 48 65 30 85 37 110 24 135 27 155 14 180 23 210 12 240 16 265 6 300 1" fill="none" stroke="#a7e8a0" stroke-width="1.5"/></svg><span>ILLUSTRATIVE DATA</span></div></div></div></div><span class="visual-hint">TRY THE THEME SWITCH ↗</span></div>
-          <div class="project-content"><div class="project-meta"><span>LIVE FRONTEND DEMO</span><span>01</span></div><h3>Command center<span>↗</span></h3><p>A focused dashboard interface. Switch its theme and see the same layout in a different light.</p><div class="project-bottom"><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><button class="detail-link" data-detail="workspace" aria-label="Read about the Command center demo"><svg class="icon"><use href="#code"/></svg></button></div></div>
-        </article>
-        <article class="project-card reveal">
-          <div class="project-visual sort-visual"><div class="project-number">02 / ALGORITHM</div><div class="sort-console"><div class="sort-console-top"><span><span class="small-dot"></span> sorting.visualizer</span><span>O(n²)</span></div><div class="bars" id="sort-bars" aria-label="An array visualized as vertical bars"></div><div class="sort-controls"><button id="sort-button"><svg class="icon"><use href="#play"/></svg> Run sort</button><button id="reset-sort" aria-label="Reset sorting demo">↻</button><span id="sort-status" role="status" aria-live="polite">Ready to run</span></div></div><span class="visual-hint">REAL CODE. REAL INTERACTION.</span></div>
-          <div class="project-content"><div class="project-meta"><span>LIVE FRONTEND DEMO</span><span>02</span></div><h3>Logic, visualized<span>↗</span></h3><p>An array finding its order. Run a selection sort and watch the algorithm do its work, step by step.</p><div class="project-bottom"><div class="tags"><span>Algorithms</span><span>JavaScript</span><span>DOM</span></div><button class="detail-link" data-detail="sort" aria-label="Read about the sorting demo"><svg class="icon"><use href="#code"/></svg></button></div></div>
-        </article>
-      </div>
-      <div class="more-projects reveal">
-        <div class="more-projects-heading"><div><div class="eyebrow section-kicker">MORE TO EXPLORE</div><h3>Standalone demos</h3></div><p>Separate project pages, presented here in English.</p></div>
-        <div class="standalone-grid">
-          <a class="standalone-card" href="projects/debt-manager/" aria-label="Open the Debt register demo">
-            <span class="standalone-meta">LOCAL BROWSER DEMO <span>01</span></span>
-            <span class="standalone-title">Debt register <span aria-hidden="true">↗</span></span>
-            <span class="standalone-description">Keep track of demo clients, balances, and payments. Records stay in this browser; use fictional data only.</span>
-            <span class="standalone-link">Open demo <span aria-hidden="true">→</span></span>
-          </a>
-          <a class="standalone-card" href="projects/route-planner/" aria-label="Open the Route planner demo">
-            <span class="standalone-meta">MAP & ROUTING DEMO <span>02</span></span>
-            <span class="standalone-title">Route planner <span aria-hidden="true">↗</span></span>
-            <span class="standalone-description">Choose a start, destination, and stops to see a suggested drive with estimated distance and time. Routing uses the public OSRM demo service.</span>
-            <span class="standalone-link">Open demo <span aria-hidden="true">→</span></span>
-          </a>
+      <section class="work-section page-width section-space" id="work" aria-labelledby="work-title">
+        <div class="section-top">
+          <div>
+            <p class="eyebrow section-eyebrow"><span>01</span> / SELECTED WORK</p>
+            <h2 id="work-title">Small ideas.<br><span>Hands-on details.</span></h2>
+          </div>
+          <p class="section-intro">Two interactive experiments live on this page. Two standalone demos have their own space, too.</p>
         </div>
-      </div>
-      <div class="project-foot reveal"><span><span class="small-dot"></span> THE FIRST TWO CARDS ARE PORTFOLIO DEMOS, NOT CLIENT WORK.</span><a href="#stack">Inspect the build <span>↗</span></a></div>
-    </section>
 
-    <section class="about section-pad" id="about" aria-labelledby="about-title">
-      <div class="about-copy reveal"><div class="eyebrow section-kicker"><span>02</span> / THE PERSON BEHIND THE CODE</div><h2 id="about-title">Behind the<br><span>keyboard.</span></h2><p class="about-intro">I’m Albi. I’m a programmer.</p><p class="muted-copy">Most of this page is made of things you can try: a workspace interface and a sorting visualizer, plus separate demos for keeping a local debt register and planning a route. I’d rather let the work speak for itself.</p></div>
-      <div class="terminal reveal" id="terminal"><div class="terminal-bar"><span><svg class="icon"><use href="#terminal-icon"/></svg> albi@portfolio: ~</span><span>interactive shell</span></div><div class="terminal-body"><div class="terminal-welcome"><span>Welcome to my corner of the internet.</span><br>Type <strong>help</strong> to explore. No installation required.</div><div id="terminal-output" class="terminal-output" role="log" aria-live="polite" aria-label="Terminal output"></div><form id="terminal-form" autocomplete="off"><label for="terminal-input"><span>albi</span><span class="terminal-path"> ~/portfolio</span> <span class="prompt-arrow">❯</span></label><input id="terminal-input" name="command" type="text" placeholder="help" aria-label="Terminal command" autocapitalize="off" spellcheck="false" autocomplete="off" maxlength="150"><button class="terminal-submit" type="submit" aria-label="Run terminal command">↵</button></form></div><div class="terminal-footer"><span><span class="small-dot"></span> LOCAL DEMO SHELL</span><span>NO COMMANDS RUN ON YOUR COMPUTER</span></div></div>
-    </section>
+        <div class="feature-grid">
+          <article class="feature-card workspace-card">
+            <div class="feature-visual workspace-visual">
+              <div class="visual-label"><span>01 / INTERFACE STUDY</span><span>TRY THE CONTROL</span></div>
+              <div class="mini-workspace" id="workspace-demo">
+                <div class="mini-topbar"><span class="mini-brand">fieldnotes<span>.</span></span><span class="mini-user">A</span></div>
+                <div class="mini-layout">
+                  <nav class="mini-sidebar" aria-label="Illustrative workspace navigation">
+                    <span class="mini-nav active"><i aria-hidden="true">◫</i> Overview</span>
+                    <span class="mini-nav"><i aria-hidden="true">⌘</i> Projects</span>
+                    <span class="mini-nav"><i aria-hidden="true">◷</i> Activity</span>
+                    <span class="mini-nav"><i aria-hidden="true">⚙</i> Settings</span>
+                  </nav>
+                  <div class="mini-content">
+                    <div class="mini-content-head"><div><span class="mini-kicker">MONDAY, 9:41 AM</span><h3>Make room<br>for focus.</h3></div><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch workspace demo to light theme" aria-pressed="false">◐</button></div>
+                    <div class="mini-steps"><span>01 <small>PLAN</small></span><span>02 <small>BUILD</small></span><span>03 <small>REFINE</small></span></div>
+                    <div class="mini-task"><span class="task-check checked" aria-hidden="true">✓</span><span>Set the foundation<small>Structure &amp; layout</small></span><span class="task-state">Done</span></div>
+                    <div class="mini-task"><span class="task-check" aria-hidden="true"></span><span>Bring it to life<small>Interaction &amp; detail</small></span><span class="task-state in-progress">In progress</span></div>
+                    <p class="mini-disclaimer">Illustrative interface · no account or service</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="feature-copy">
+              <div class="project-meta"><span>PORTFOLIO EXPERIMENT</span><span>01</span></div>
+              <h3>Command center</h3>
+              <p>A dashboard interface study with a working theme switch. The tasks and workspace are illustrative, not connected to a service.</p>
+              <details class="case-notes">
+                <summary>What to notice <span aria-hidden="true">＋</span></summary>
+                <p>Built with HTML, CSS, and JavaScript. The theme control changes the demo itself; the chart and task list are visual examples, not real user data.</p>
+              </details>
+              <div class="project-actions">
+                <a class="project-link" href="https://github.com/albikutleshi/Protfolio/blob/main/index.html" target="_blank" rel="noopener noreferrer">View portfolio source <span aria-hidden="true">↗</span></a>
+                <span class="project-tags">HTML · CSS · JS</span>
+              </div>
+            </div>
+          </article>
 
-    <section class="stack section-pad" id="stack" aria-labelledby="stack-title"><div class="stack-heading reveal"><div class="eyebrow section-kicker"><span>03</span> / THE IMPLEMENTATION</div><h2 id="stack-title">Under the <span>hood.</span></h2><p class="muted-copy">The stack behind this portfolio.<br>Small by choice. Frontend only.</p><div class="stack-chips"><span><span class="html-dot"></span> HTML</span><span><span class="css-dot"></span> CSS</span><span><span class="js-dot"></span> JavaScript</span></div></div><div class="file-tree reveal"><div class="file-tree-heading"><svg class="icon"><use href="#code"/></svg> portfolio/ <span>3 CORE FILES</span></div><div class="tree-row"><span class="tree-branch">├──</span><span class="file-type html-file">&lt;&gt;</span><span>index.html</span><span>The structure</span></div><div class="tree-row"><span class="tree-branch">├──</span><span class="file-type css-file">#</span><span>styles.css</span><span>The details</span></div><div class="tree-row"><span class="tree-branch">└──</span><span class="file-type js-file">JS</span><span>script.js</span><span>The interaction</span></div><div class="tree-bottom"><span>NO FRAMEWORKS</span><span>NO BACKEND</span><span>NO TRACKING</span></div></div></section>
+          <article class="feature-card sort-card">
+            <div class="feature-visual sort-visual">
+              <div class="visual-label"><span>02 / ALGORITHM STUDY</span><span>RUN THE SORT</span></div>
+              <div class="sort-console">
+                <div class="console-heading"><span><i class="console-dot" aria-hidden="true"></i> selection-sort.js</span><span>O(n²)</span></div>
+                <p class="console-comment">// Find the next smallest value.</p>
+                <div class="bars" id="sort-bars" role="img" aria-label="Array values: 44, 77, 29, 91, 53, 19, 68, 38, 84, 59, 25, 72"></div>
+                <div class="sort-controls">
+                  <button id="sort-button" class="sort-button" type="button"><span aria-hidden="true">▶</span> Run sort</button>
+                  <button id="reset-sort" class="reset-button" type="button" aria-label="Reset sorting demo">↻</button>
+                  <span id="sort-status" role="status" aria-live="polite">Ready to run</span>
+                </div>
+              </div>
+            </div>
+            <div class="feature-copy">
+              <div class="project-meta"><span>PORTFOLIO EXPERIMENT</span><span>02</span></div>
+              <h3>Logic, visualized</h3>
+              <p>A selection sort, animated step by step. Watch the algorithm find the next smallest value and place it in order.</p>
+              <details class="case-notes">
+                <summary>What to notice <span aria-hidden="true">＋</span></summary>
+                <p>The bars represent the current array. The highlighted pair is being compared; sorted positions are marked as the algorithm proceeds. Reset returns the original values.</p>
+              </details>
+              <div class="project-actions">
+                <a class="project-link" href="https://github.com/albikutleshi/Protfolio/blob/main/script.js" target="_blank" rel="noopener noreferrer">View portfolio source <span aria-hidden="true">↗</span></a>
+                <span class="project-tags">ALGORITHM · JS · DOM</span>
+              </div>
+            </div>
+          </article>
+        </div>
 
-    <section class="contact section-pad" id="contact" aria-labelledby="contact-title"><div class="contact-line reveal"><span class="eyebrow section-kicker"><span>04</span> / OPEN A CONVERSATION</span><span class="code-comment">// start something</span></div><div class="contact-main reveal"><h2 id="contact-title">Let’s build<br><span>what’s next.</span></h2><button id="contact-button" class="contact-arrow" aria-label="View contact details"><svg class="icon"><use href="#arrow"/></svg></button></div><div class="contact-bottom reveal"><span>Contact details haven’t been added yet.</span><span class="code-comment">&lt;end /&gt;</span></div></section>
-  </main>
-  <footer class="footer"><a href="#home" class="footer-brand">albi<span>_</span></a><span>HANDCRAFTED IN HTML, CSS & JAVASCRIPT.</span><a href="#home">BACK TO TOP ↑</a></footer>
-  <dialog id="detail-dialog" aria-labelledby="dialog-title"><div class="dialog-content"><button class="dialog-close" aria-label="Close details">✕</button><div class="eyebrow">PORTFOLIO / PREVIEW NOTES</div><h2 id="dialog-title"></h2><p id="dialog-body"></p><button class="dialog-done">Back to the portfolio <span>↗</span></button></div></dialog>
-</body>
+        <div class="independent-work">
+          <div class="independent-heading">
+            <div><p class="eyebrow section-eyebrow"><span>02</span> / INDEPENDENT DEMOS</p><h3>Made to solve a problem.</h3></div>
+            <p>Each opens as a working demo. Source and limitations are clearly noted.</p>
+          </div>
+          <div class="independent-grid">
+            <article class="independent-card">
+              <div class="independent-number">03</div>
+              <div class="independent-main">
+                <p class="project-meta">LOCAL DATA TOOL <span>· DEMO</span></p>
+                <h4>Debt register</h4>
+                <p>Record sample client debts and payments, search the ledger, and export a statement. Data stays in this browser.</p>
+                <p class="honesty-note"><span aria-hidden="true">!</span> Demo only. Use fictional data; entries are local and not encrypted.</p>
+                <div class="project-actions">
+                  <a class="button button-dark" href="projects/debt-manager/">Open live demo <span aria-hidden="true">↗</span></a>
+                  <a class="project-link" href="https://github.com/albikutleshi/Protfolio/tree/main/projects/debt-manager" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+              <div class="ledger-art" aria-hidden="true"><span>CLIENT / A</span><strong>€85.50</strong><i>balance</i><span class="ledger-line"></span><span class="ledger-row"><b>DEBT</b><b>€125.50</b></span><span class="ledger-row"><b>PAYMENT</b><b>−€40.00</b></span><span class="ledger-stamp">LOCAL ONLY</span></div>
+            </article>
+            <article class="independent-card">
+              <div class="independent-number">04</div>
+              <div class="independent-main">
+                <p class="project-meta">MAP &amp; ROUTING TOOL <span>· DEMO</span></p>
+                <h4>Route planner</h4>
+                <p>Choose a start, destination, and stops to request a driving route with estimated distance and time.</p>
+                <p class="honesty-note"><span aria-hidden="true">!</span> Uses public map tiles and the OSRM demo service; availability is not guaranteed.</p>
+                <div class="project-actions">
+                  <a class="button button-dark" href="projects/route-planner/">Open live demo <span aria-hidden="true">↗</span></a>
+                  <a class="project-link" href="https://github.com/albikutleshi/Protfolio/tree/main/projects/route-planner" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+              <div class="route-art" aria-hidden="true"><span class="route-pin pin-start">A</span><span class="route-pin pin-end">B</span><svg viewBox="0 0 260 210"><path class="map-lines" d="M-10 34 65 64 101 15 170 46 258 15M-16 106 64 64 112 112 170 46 286 95M-12 185 70 145 112 112 177 157 281 124M65 64 70 145M170 46 177 157"/></svg><span class="route-caption">A SUGGESTED ROUTE<br>NOT LIVE NAVIGATION</span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-section" id="about" aria-labelledby="about-title">
+        <div class="about-inner page-width">
+          <div class="about-heading">
+            <p class="eyebrow section-eyebrow"><span>03</span> / A LITTLE ABOUT ME</p>
+            <h2 id="about-title">Curiosity,<br>then <span>construction.</span></h2>
+          </div>
+          <div class="about-copy">
+            <p class="about-lead">I’m Albi, a programmer. This portfolio is a snapshot of what I’ve been building.</p>
+            <p>The projects here range from small interface experiments to practical browser-based tools. I like making the details tangible: a control you can try, an algorithm you can follow, and clear notes about what a demo does—and doesn’t—do.</p>
+            <div class="about-facts">
+              <div><span>01</span><p>Interactive by design</p></div>
+              <div><span>02</span><p>Built for the browser</p></div>
+              <div><span>03</span><p>Honest about the limits</p></div>
+            </div>
+            <a class="about-link" href="https://github.com/albikutleshi" target="_blank" rel="noopener noreferrer">See what I’m working on <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="playground-section page-width section-space" id="playground" aria-labelledby="playground-title">
+        <div class="section-top playground-heading">
+          <div><p class="eyebrow section-eyebrow"><span>04</span> / THE PLAYGROUND</p><h2 id="playground-title">A tiny terminal.<br><span>A short tour.</span></h2></div>
+          <p class="section-intro">This is a safe simulation, not a system shell. Try <code>help</code>, <code>projects</code>, or <code>stack</code>.</p>
+        </div>
+        <div class="terminal">
+          <div class="terminal-top"><span><i aria-hidden="true"></i> albi@portfolio: ~/work</span><span>SIMULATED / SAFE</span></div>
+          <div class="terminal-body">
+            <p class="terminal-welcome">Welcome. Type <strong>help</strong> to see what this little terminal can do.</p>
+            <div id="terminal-output" class="terminal-output" role="log" aria-live="polite" aria-label="Terminal output"></div>
+            <form id="terminal-form" class="terminal-form" autocomplete="off">
+              <label for="terminal-input"><span aria-hidden="true">❯</span><span class="visually-hidden">Terminal command</span></label>
+              <input id="terminal-input" name="command" type="text" placeholder="Type help and press Enter" autocapitalize="off" spellcheck="false" autocomplete="off" maxlength="80">
+              <button class="terminal-submit" type="submit" aria-label="Run terminal command">Run <span aria-hidden="true">↵</span></button>
+            </form>
+          </div>
+          <p class="terminal-foot">Only the listed commands are accepted. Nothing runs on your device.</p>
+        </div>
+      </section>
+
+      <section class="contact-section" id="contact" aria-labelledby="contact-title">
+        <div class="contact-inner page-width">
+          <div>
+            <p class="eyebrow"><span class="status-mark" aria-hidden="true"></span> OPEN SOURCE / OPEN CONVERSATION</p>
+            <h2 id="contact-title">Let’s make<br><span>something useful.</span></h2>
+            <p class="contact-copy">The best way to reach me is through GitHub. Explore the code, follow along, or start a conversation there.</p>
+          </div>
+          <a class="contact-button" href="https://github.com/albikutleshi" target="_blank" rel="noopener noreferrer">Visit my GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer page-width">
+      <a class="footer-brand" href="#home">albi<span>/</span></a>
+      <p>Made with HTML, CSS, and JavaScript.</p>
+      <div><a href="#home">Back to top ↑</a><span>© <span id="year">2026</span> Albi</span></div>
+    </footer>
+  </body>
 </html>
