@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A local-browser demo for tracking sample client balances and payments.">
+  <title>Debt Register · Albi portfolio demo</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/jspdf.umd.min.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="portfolio-bar" aria-label="Project links">
+    <a href="../../index.html#projects">← Albi’s portfolio</a>
+    <span>Interactive demo</span>
+    <a href="https://github.com/albikutleshi/Debt-Management" target="_blank" rel="noopener noreferrer">Source project ↗</a>
+  </nav>
+  <main id="main" class="shell">
+    <header class="hero">
+      <p class="eyebrow">SMALL TOOLS, CLEARER WORK</p>
+      <h1>Debt <span>register.</span></h1>
+      <p class="intro">Track sample client balances and payments in one place.</p>
+      <aside class="notice" aria-label="Demo privacy and limitations">
+        <strong>Demo only. Use fictional data.</strong>
+        <p>Entries are stored only in this browser, with no account or server. They are not encrypted or synced, and are removed if you clear this site’s browser data. Do not enter real personal or financial information.</p>
+      </aside>
+    </header>
+    <div id="storage-warning" class="warning" hidden>
+      <h2>Local storage needs attention</h2>
+      <p id="storage-detail"></p>
+      <button id="download-recovery" type="button" hidden>Download the unchanged data</button>
+    </div>
+    <div class="workspace">
+      <section class="panel entry-panel" aria-labelledby="entry-heading">
+        <p class="eyebrow">01 / NEW ENTRY</p>
+        <h2 id="entry-heading">Add a transaction</h2>
+        <p class="muted">Use the same name to keep a client’s transactions together. Names are case-sensitive.</p>
+        <form id="transaction-form" novalidate>
+          <div class="field"><label for="client-name">Client name</label><input id="client-name" name="client" type="text" maxlength="100" autocomplete="off" required placeholder="e.g. Demo Client A"></div>
+          <div class="field"><label for="transaction-type">Transaction type</label><select id="transaction-type" name="type"><option value="borxh">Debt</option><option value="pages">Payment</option></select></div>
+          <div class="field"><label for="amount">Amount in euros</label><input id="amount" name="amount" type="text" inputmode="decimal" autocomplete="off" required aria-describedby="amount-help" placeholder="0.00"><small id="amount-help">Enter a positive amount with up to 2 decimal places. Use a comma or a period. Maximum: €999,999,999.99.</small></div>
+          <div class="field"><label for="date">Transaction date</label><input id="date" name="date" type="date" required min="0001-01-01" max="9999-12-31"></div>
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+          <button id="save-transaction" class="primary" type="submit">Add transaction <span aria-hidden="true">↗</span></button>
+        </form>
+      </section>
+      <section class="ledger" aria-labelledby="clients-heading">
+        <div class="ledger-heading"><div><p class="eyebrow">02 / LOCAL HISTORY</p><h2 id="clients-heading">Clients</h2></div><button id="load-sample" class="subtle" type="button">Load fictional sample</button></div>
+        <p class="muted sample-help">The sample is added only when the list is empty. It is never loaded automatically.</p>
+        <div class="field search-field"><label for="search-client">Search by name</label><input type="search" id="search-client" placeholder="Enter a client name…" autocomplete="off"></div>
+        <p id="result-count" class="muted"></p>
+        <div id="clients-list"></div>
+      </section>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite" aria-atomic="true">Ready for demo entries.</p>
+    <footer><p>Interactive portfolio demo · HTML / CSS / JavaScript</p><p>Exports are simple statements, not tax invoices. PDF export uses the locally bundled jsPDF 2.5.1 library.</p></footer>
+  </main>
+</body>
+</html>

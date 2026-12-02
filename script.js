@@ -138,9 +138,9 @@ const terminalBody = document.querySelector('.terminal-body');
 const commandHistory = [];
 let historyIndex = 0;
 const responses = {
-  help: 'Available commands:\n  whoami    A quick introduction\n  projects  About the live demos\n  stack     What this site runs on\n  contact   Contact status\n  clear     Clear the terminal',
+  help: 'Available commands:\n  whoami    A quick introduction\n  projects  List the interactive demos\n  stack     What this site runs on\n  contact   Contact status\n  clear     Clear the terminal',
   whoami: 'Albi — Programmer.\nPersonal bio and experience: to be added.',
-  projects: '01  Command center — a theme-switching dashboard UI.\n02  Logic, visualized — a working selection sort.\n\nBoth were built for this preview. Real projects are still to be added.',
+  projects: '01  Command center — a theme-switching dashboard UI.\n02  Logic, visualized — a selection-sort visualizer.\n03  Debt register — local-browser demo; use fictional data only.\n04  Route planner — suggested routes via the public OSRM demo service.',
   stack: 'This site: HTML + CSS + vanilla JavaScript.\nAlbi’s personal languages and frameworks: not specified yet.',
   contact: 'Contact details have not been added.\nNo email address or social profile has been assumed.'
 };

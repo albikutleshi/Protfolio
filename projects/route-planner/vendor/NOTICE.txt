@@ -1,0 +1,11 @@
+Third-party software bundled with the Route Planner demo:
+
+- Leaflet 1.9.4 — BSD 2-Clause License (LEAFLET-LICENSE.txt)
+- Leaflet Routing Machine — ISC License (LEAFLET-ROUTING-MACHINE-LICENSE.txt)
+- @mapbox/corslite — public domain (CORSLITE-LICENSE.txt)
+- @mapbox/polyline — BSD License (POLYLINE-LICENSE.txt)
+- OSRM Text Instructions — BSD License (OSRM-TEXT-INSTRUCTIONS-LICENSE.txt)
+
+Map data and tile attribution is shown on the map. Route requests use the
+public OSRM demo service; see the demo's About section for its data handling
+and limitations.

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="An interactive route-planning demo for placing stops on a map and requesting a driving estimate with Leaflet and OSRM."
+    />
+    <title>Route Planner · Albi portfolio demo</title>
+    <link rel="stylesheet" href="vendor/leaflet.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="vendor/leaflet.js" defer></script>
+    <script src="vendor/leaflet-routing-machine.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#controls">Skip to controls</a>
+    <nav class="demo-banner" aria-label="Demo links">
+      <a href="../../index.html#projects">← Albi’s portfolio</a>
+      <span>Interactive demo · HTML / CSS / JavaScript</span>
+      <a
+        href="https://github.com/albikutleshi/Smart-Route-Planner"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Source project ↗</a
+      >
+    </nav>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">PRISHTINA / PLAN A ROUTE</p>
+        <h1>Every route starts somewhere.</h1>
+        <p>
+          Choose a start, destination, and optional stops. Request a suggested
+          driving route with estimated distance and travel time.
+        </p>
+      </div>
+      <span class="demo-label">INTERACTIVE DEMO</span>
+    </header>
+    <main class="app-main">
+      <section
+        id="controls"
+        class="sidebar"
+        aria-labelledby="controls-title"
+        tabindex="-1"
+      >
+        <h2 id="controls-title">Plan your route</h2>
+        <p id="selection-help" class="muted">
+          Choose a point type, then select a location on the map or enter
+          coordinates below. Start and destination are replaced when selected
+          again; stops are added in order.
+        </p>
+        <fieldset class="mode-picker" aria-describedby="selection-help">
+          <legend>Point to add</legend>
+          <label
+            ><input type="radio" name="mode" value="start" checked /><span
+              >Start</span
+            ></label
+          >
+          <label
+            ><input type="radio" name="mode" value="end" /><span
+              >Destination</span
+            ></label
+          >
+          <label
+            ><input type="radio" name="mode" value="stop" /><span
+              >Stop</span
+            ></label
+          >
+        </fieldset>
+        <form id="coordinate-form">
+          <fieldset class="coordinate-fields">
+            <legend>Add a point with coordinates</legend>
+            <div class="coordinate-grid">
+              <label for="latitude"
+                >Latitude<input
+                  id="latitude"
+                  name="latitude"
+                  type="number"
+                  min="-90"
+                  max="90"
+                  step="any"
+                  placeholder="42.6600"
+                  required
+                  inputmode="decimal"
+              /></label>
+              <label for="longitude"
+                >Longitude<input
+                  id="longitude"
+                  name="longitude"
+                  type="number"
+                  min="-180"
+                  max="180"
+                  step="any"
+                  placeholder="21.1700"
+                  required
+                  inputmode="decimal"
+              /></label>
+            </div>
+            <button type="submit" class="secondary">Add coordinates</button>
+          </fieldset>
+        </form>
+        <h3>Selected points</h3>
+        <ol id="point-list" class="point-list">
+          <li class="empty">No points selected yet.</li>
+        </ol>
+        <p class="muted small">
+          Drag markers on the map to move them. After a route has been
+          requested, moving a point requests an updated route.
+        </p>
+        <div class="actions">
+          <button id="find-route" type="button" class="primary">
+            Get route</button
+          ><button id="reset-map" type="button" class="secondary">
+            Clear
+          </button>
+        </div>
+        <p
+          id="status"
+          class="status"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          Add a start and destination to get started.
+        </p>
+        <div
+          id="estimates"
+          class="estimates"
+          aria-label="Route estimates"
+          aria-busy="false"
+        >
+          <div>
+            <span class="muted">Distance</span><strong id="distance">—</strong>
+          </div>
+          <div>
+            <span class="muted">Driving time</span
+            ><strong id="time">—</strong>
+          </div>
+        </div>
+        <details class="privacy">
+          <summary>About this demo</summary>
+          <p>
+            When you request a route, or move a point after requesting one, its
+            coordinates are sent to the public OSRM demo service. This external
+            service may be unavailable. Map tiles are loaded from OpenStreetMap
+            or OpenTopoMap.
+          </p>
+          <p>
+            The demo does not request your location, and points are not saved
+            after you reload the page. Stops are used in the order you add
+            them; they are not automatically optimized. Travel time does not
+            include live traffic. The route colors show progress along the
+            route, not traffic conditions. This is not a navigation tool.
+          </p>
+        </details>
+      </section>
+      <section class="map-panel" aria-labelledby="map-title">
+        <div class="map-heading">
+          <h2 id="map-title">Route map</h2>
+          <span id="mode-label">Adding: start</span>
+        </div>
+        <p id="map-help" class="visually-hidden">
+          Use the arrow keys to move the map and plus or minus to zoom. To add
+          points without a mouse, use the coordinate form.
+        </p>
+        <div
+          id="map"
+          aria-label="Interactive map, initially centered on Pristina"
+          aria-describedby="map-help"
+        ></div>
+        <p class="map-caption">
+          <span class="legend-line" aria-hidden="true"></span>Start →
+          destination <span>·</span> Four sample points of interest; select a
+          P marker to request a route there.
+        </p>
+      </section>
+    </main>
+    <footer class="app-footer">
+      Built with Leaflet and Leaflet Routing Machine · Route estimates by OSRM ·
+      <a href="vendor/NOTICE.txt">Libraries and licences</a>
+    </footer>
+    <noscript
+      ><p class="noscript">
+        This demo needs JavaScript to display the map and request routes.
+      </p></noscript
+    >
+  </body>
+</html>
