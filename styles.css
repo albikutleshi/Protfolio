@@ -221,11 +221,16 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 .about-copy { max-width: 570px; padding-top: 18px; }
 .about-lead { margin: 0 0 16px; font: 500 clamp(18px, 2vw, 23px)/1.5 var(--display); letter-spacing: -.4px; }
 .about-copy > p:not(.about-lead) { margin: 0; color: #586458; font-size: 12px; line-height: 1.9; }
-.about-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 29px; padding-top: 16px; border-top: 1px solid #c8d0c3; }
-.about-facts > div { display: flex; flex-direction: column; gap: 7px; }
-.about-facts span { color: #678745; font: 8px var(--mono); }
-.about-facts p { margin: 0; font-size: 10px; font-weight: 600; }
-.about-link { display: inline-flex; gap: 13px; margin-top: 25px; padding-bottom: 5px; border-bottom: 1px solid #6d8d4a; color: #344d2e; font-size: 10px; font-weight: 700; }
+.skills-panel { margin-top: 27px; padding-top: 18px; border-top: 1px solid #c8d0c3; }
+.skills-panel > h3 { margin: 0 0 18px; font: 600 clamp(17px, 2vw, 21px)/1.25 var(--display); letter-spacing: -.35px; }
+.skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px 20px; }
+.skill-group { min-width: 0; }
+.skill-group h4 { margin: 0 0 9px; color: #678745; font: 500 8px var(--mono); letter-spacing: .8px; text-transform: uppercase; }
+.skill-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.skill-list li { padding: 5px 8px; border: 1px solid #c8d0c3; border-radius: 3px; color: #344d2e; font-size: 10px; font-weight: 600; line-height: 1.35; }
+.about-links { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 23px; }
+.about-link { display: inline-flex; min-height: 32px; align-items: center; gap: 10px; padding-bottom: 4px; border-bottom: 1px solid #6d8d4a; color: #344d2e; font-size: 10px; font-weight: 700; }
+.about-link:hover { color: #527d29; }
 
 .playground-heading { align-items: flex-start; }
 .playground-heading .section-intro { margin-top: 39px; }
@@ -348,8 +353,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   .independent-card { grid-template-columns: 20px minmax(0, 1fr); gap: 9px; padding-inline: 13px; }
   .independent-main .project-actions { padding-right: 0; }
   .ledger-art, .route-art { right: 11px; bottom: 9px; width: 75px; opacity: .18; }
-  .about-facts { gap: 8px; }
-  .about-facts p { font-size: 9px; }
+  .skills-grid { grid-template-columns: 1fr; gap: 15px; }
   .terminal-top { padding-inline: 11px; font-size: 7px; }
   .terminal-body { padding-inline: 13px; }
   .site-footer { align-items: flex-start; flex-wrap: wrap; padding-block: 18px; }
