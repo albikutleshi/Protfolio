@@ -115,9 +115,9 @@ const commandHistory = [];
 let historyIndex = 0;
 
 const responses = {
-  help: 'Available commands:\n  whoami    A quick introduction\n  projects  Browse the four demos\n  stack     How this portfolio is built\n  contact   Where to find Albi\n  clear     Clear the terminal',
+  help: 'Available commands:\n  whoami    A quick introduction\n  projects  Browse five projects\n  stack     How this portfolio is built\n  contact   Where to find Albi\n  clear     Clear the terminal',
   whoami: 'Albi Kutleshi — Programmer.\nThis portfolio is a collection of web experiments and practical demos.',
-  projects: '01  Command center — an illustrative dashboard with a working theme switch.\n02  Logic, visualized — an interactive selection-sort animation.\n03  Debt register — local-browser demo. Use fictional data only.\n04  Route planner — a map-based demo using the public OSRM service.',
+  projects: '01  Command center — an illustrative dashboard with a working theme switch.\n02  Logic, visualized — an interactive selection-sort animation.\n03  MovieFlix — a React movie catalog using TMDB and Supabase; trailers are available when listed.\n04  Debt register — local-browser demo. Use fictional data only.\n05  Route planner — a map-based demo using the public OSRM service.',
   stack: 'This portfolio is built with HTML, CSS, and vanilla JavaScript.\nIts demos run in your browser; the route planner also requests public map and routing services.',
   contact: 'GitHub profile: https://github.com/albikutleshi\nUse the profile to explore the code or start a conversation.'
 };

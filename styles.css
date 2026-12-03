@@ -198,7 +198,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 .independent-main .project-actions { flex-wrap: wrap; justify-content: flex-start; margin-top: 15px; }
 .button-dark { min-height: 36px; gap: 12px; padding-inline: 12px; border: 1px solid var(--forest); background: var(--forest); color: #f5f6ef; font-size: 9px; }
 .button-dark:hover { background: #2c3b2b; }
-.ledger-art, .route-art { position: relative; align-self: center; justify-self: end; width: 119px; min-height: 150px; overflow: hidden; border: 1px solid #dce1d6; border-radius: 6px; background: #eff2e9; }
+.ledger-art, .route-art, .movieflix-art { position: relative; align-self: center; justify-self: end; width: 119px; min-height: 150px; overflow: hidden; border: 1px solid #dce1d6; border-radius: 6px; background: #eff2e9; }
 .ledger-art { display: flex; flex-direction: column; justify-content: center; gap: 7px; padding: 13px 10px; transform: rotate(2deg); }
 .ledger-art > span:first-child { color: #72816e; font: 6px var(--mono); letter-spacing: .6px; }
 .ledger-art strong { font: 600 18px var(--display); letter-spacing: -.6px; }
@@ -214,6 +214,11 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 .pin-start { top: 23px; left: 16px; }
 .pin-end { right: 15px; bottom: 36px; background: #d17a53; }
 .route-caption { position: absolute; right: 6px; bottom: 8px; color: #687962; font: 5px/1.5 var(--mono); text-align: right; }
+.movieflix-art { display: flex; flex-direction: column; justify-content: space-between; padding: 12px 10px; border-color: #3b2929; background: radial-gradient(ellipse at 70% 40%, #6d2525 0, #291719 46%, #111415 100%); color: #f7f3ed; transform: rotate(-2deg); }
+.movieflix-art::after { position: absolute; top: 26px; right: -28px; width: 84px; height: 84px; border: 1px solid #f4d7cf35; border-radius: 50%; box-shadow: 0 0 0 13px #f4d7cf0c, 0 0 0 26px #f4d7cf0a; content: ""; }
+.movieflix-art-kicker, .movieflix-art-foot { position: relative; z-index: 1; color: #d7b6ac; font: 5px var(--mono); letter-spacing: .55px; }
+.movieflix-art strong { position: relative; z-index: 1; color: #ed3439; font: 700 40px/.9 var(--display); letter-spacing: -4px; }
+.movieflix-art-title { position: relative; z-index: 1; font: 700 12px/.95 var(--display); letter-spacing: 1.2px; }
 
 .about-section { background: #e4e7dc; }
 .about-inner { display: grid; grid-template-columns: .9fr 1.1fr; gap: 10%; padding-block: 100px; }
@@ -287,7 +292,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   .mini-layout { grid-template-columns: 86px 1fr; }
   .mini-sidebar { padding-inline: 5px; }
   .independent-card { grid-template-columns: 24px minmax(0, 1fr); }
-  .ledger-art, .route-art { position: absolute; right: 17px; bottom: 12px; width: 93px; min-height: 108px; opacity: .32; }
+  .ledger-art, .route-art, .movieflix-art { position: absolute; right: 17px; bottom: 12px; width: 93px; min-height: 108px; opacity: .32; }
   .independent-main { padding-right: 4px; }
   .independent-main .project-actions { padding-right: 70px; }
 }
@@ -352,7 +357,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   .project-actions { align-items: flex-start; flex-direction: column; gap: 9px; }
   .independent-card { grid-template-columns: 20px minmax(0, 1fr); gap: 9px; padding-inline: 13px; }
   .independent-main .project-actions { padding-right: 0; }
-  .ledger-art, .route-art { right: 11px; bottom: 9px; width: 75px; opacity: .18; }
+  .ledger-art, .route-art, .movieflix-art { right: 11px; bottom: 9px; width: 75px; opacity: .18; }
   .skills-grid { grid-template-columns: 1fr; gap: 15px; }
   .terminal-top { padding-inline: 11px; font-size: 7px; }
   .terminal-body { padding-inline: 13px; }
